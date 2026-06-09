@@ -1,0 +1,21 @@
+# Build and Publish
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Secrets and Configs
+.env
+.env.*
+appsettings.Development.json
+appsettings.json
+*.pem
+*.pfx
+*.key
+.secrets/
+
+# VS Code / Visual Studio
+.vs/
+.vscode/
+.DS_Store
