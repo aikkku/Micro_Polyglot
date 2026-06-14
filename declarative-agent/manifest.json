@@ -1,0 +1,33 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.18/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.18",
+    "version": "1.0.0",
+    "id": "761d7b38-8951-40bf-93f8-62d4da8b1d97",
+    "developer": {
+        "name": "MicroPolyglot Team",
+        "websiteUrl": "https://example.com",
+        "privacyUrl": "https://example.com/privacy",
+        "termsOfUseUrl": "https://example.com/terms"
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "name": {
+        "short": "MicroPolyglot",
+        "full": "MicroPolyglot Enterprise Support"
+    },
+    "description": {
+        "short": "Multilingual support agent",
+        "full": "Translates, analyzes, and drafts grounded responses."
+    },
+    "accentColor": "#005a9e",
+    "copilotExtensions": {
+        "plugins": [
+            {
+                "id": "declarativeAgent",
+                "file": "agent.json"
+            }
+        ]
+    }
+}

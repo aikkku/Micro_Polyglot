@@ -1,0 +1,137 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "MicroPolyglot Support API",
+    "version": "1.0.0",
+    "description": "API for analyzing support tickets, looking up university policies, and drafting translated responses."
+  },
+  "servers": [
+    {
+      "url": "https://micropolyglot-agent-123.azurewebsites.net"
+    }
+  ],
+  "paths": {
+    "/tools/analyze_ticket": {
+      "post": {
+        "operationId": "AnalyzeTicket",
+        "summary": "Translates a ticket, detects sentiment, and categorizes the policy.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "TicketText": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Successful analysis" }
+        }
+      }
+    },
+    "/tools/lookup_policy": {
+      "post": {
+        "operationId": "LookupPolicy",
+        "summary": "Looks up policy information based on a query.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Query": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Successful lookup" }
+        }
+      }
+    },
+    "/tools/draft_response": {
+      "post": {
+        "operationId": "DraftResponse",
+        "summary": "Drafts a response in the target language.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "CoreIssue": { "type": "string" },
+                  "Sentiment": { "type": "string" },
+                  "PolicyInfo": { "type": "string" },
+                  "TargetLanguage": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Successful draft" }
+        }
+      }
+    },
+    "/tools/check_availability": {
+      "post": {
+        "operationId": "CheckAvailability",
+        "summary": "Checks available time slots for a live support appointment.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Timezone": { "type": "string" },
+                  "RequestedTimeWindow": { "type": "string" },
+                  "ServiceArea": { "type": "string" },
+                  "PreferredLanguage": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Returns available time slots." }
+        }
+      }
+    },
+    "/tools/schedule_appointment": {
+      "post": {
+        "operationId": "ScheduleAppointment",
+        "summary": "Schedules a live support appointment and generates a localized confirmation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "StudentName": { "type": "string" },
+                  "StudentEmail": { "type": "string" },
+                  "IssueSummary": { "type": "string" },
+                  "ServiceArea": { "type": "string" },
+                  "PreferredLanguage": { "type": "string" },
+                  "Timezone": { "type": "string" },
+                  "ConfirmedSlot": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Returns confirmation details and staff summary." }
+        }
+      }
+    }
+  }
+}
